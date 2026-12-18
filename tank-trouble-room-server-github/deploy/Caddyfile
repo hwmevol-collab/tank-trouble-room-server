@@ -1,0 +1,15 @@
+{
+    admin off
+}
+{$ROOM_DOMAIN} {
+    @arena path /signal /healthz
+    handle @arena {
+        reverse_proxy 127.0.0.1:8787 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+    handle {
+        respond 404
+    }
+}
+

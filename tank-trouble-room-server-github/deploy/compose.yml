@@ -1,0 +1,31 @@
+name: arena-rooms
+services:
+  directory:
+    build: ../server
+    restart: unless-stopped
+    network_mode: host
+    read_only: true
+    env_file: ../.local/deploy/ice.env
+    cap_drop: [ALL]
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    network_mode: host
+    env_file: ../.local/deploy/domain.env
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - caddy-config:/config
+    depends_on: [directory]
+  relay:
+    image: coturn/coturn:4.19.2-r0
+    network_mode: host
+    restart: unless-stopped
+    user: "65534:65534"
+    command: ["-c","/etc/coturn/turnserver.conf"]
+    volumes:
+      - ../.local/deploy/turnserver.conf:/etc/coturn/turnserver.conf:ro
+volumes:
+  certificates:
+  caddy-config:
+

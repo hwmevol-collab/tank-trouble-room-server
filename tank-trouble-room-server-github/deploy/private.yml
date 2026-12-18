@@ -1,0 +1,15 @@
+# Overlay for a dedicated self-hosted directory. Create and protect the
+# state mount before startup; the directory fails closed without the invite.
+services:
+  directory:
+    environment:
+      ACCESS_DIR: /state
+      MAX_ROOMS: "3"
+      MAX_RELAYS: "2"
+      MONTH_BYTES: "${MONTH_BYTES:?set the monthly byte budget}"
+      TURN_TX_COUNTER: /meter
+      TURN_LEDGER: /state/month
+    volumes:
+      - ../.local/access:/state
+      - ${TURN_TX_COUNTER:?provide an absolute path to a real counter}:/meter:ro
+

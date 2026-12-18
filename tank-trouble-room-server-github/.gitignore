@@ -1,0 +1,11 @@
+/.local/
+.env
+*.pem
+*.key
+*.jks
+*.keystore
+/directory
+/binding
+*.exe
+__pycache__/
+*.pyc
